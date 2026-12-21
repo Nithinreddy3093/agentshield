@@ -1,0 +1,21 @@
+{
+  "name": "agentshield",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=apps/proxy\" \"npm run dev --workspace=apps/dashboard\"",
+    "build": "npm run build --workspace=packages/sdk && npm run build --workspace=apps/proxy && npm run build --workspace=apps/dashboard",
+    "test": "npx ts-node --transpile-only apps/proxy/src/detectors/verify.ts",
+    "proxy": "npm run dev --workspace=apps/proxy",
+    "dashboard": "npm run dev --workspace=apps/dashboard",
+    "demo": "npx ts-node --transpile-only demo.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "ts-node": "^10.9.2"
+  }
+}

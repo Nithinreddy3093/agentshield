@@ -1,0 +1,28 @@
+{
+  "name": "agentshield-sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript SDK for AgentShield AI Agent Firewall",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "agentshield",
+    "ai-agent",
+    "firewall",
+    "llm-security",
+    "guardrails",
+    "prompt-injection"
+  ],
+  "author": "AgentShield Team",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "axios": "^1.7.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^22.7.5"
+  }
+}

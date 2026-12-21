@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background-color: #030712;
+    color: #f3f4f6;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-5 flex flex-col gap-2;
+  }
+
+  .threat-badge-safe {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-900/40 text-emerald-400 border border-emerald-800;
+  }
+
+  .threat-badge-suspicious {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-900/40 text-amber-400 border border-amber-800;
+  }
+
+  .threat-badge-blocked {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-900/40 text-red-400 border border-red-800;
+  }
+}

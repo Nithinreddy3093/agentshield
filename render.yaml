@@ -1,0 +1,30 @@
+# Render Blueprint for AgentShield Proxy Firewall
+# Deploy via: Render Dashboard -> New -> Blueprint -> select this repository
+services:
+  - type: web
+    name: agentshield-proxy
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build --workspace=apps/proxy
+    startCommand: node apps/proxy/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: ALLOW_PRIVATE_TARGETS
+        value: "false"
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
